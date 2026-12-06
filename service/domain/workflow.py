@@ -1,9 +1,9 @@
 """Orchestrate actions that combine configuration, health, routing and evidence."""
-from . import assignment, audit, health, registry
+from . import assignment, audit, health, registry, testwalk
 
 
 def configure(db):
-    for module in (registry, assignment, health, audit):
+    for module in (registry, assignment, health, audit, testwalk):
         module.configure(db)
 
 
@@ -140,4 +140,9 @@ ACTIONS = {
     "compare_route_phases": audit.compare_phases,
     "routing_summary": route_summary,
     "export_routes": audit.export,
+    "walk_campaign": testwalk.save_campaign,
+    "walk_status": testwalk.show_status,
+    "walk_issue": testwalk.issue,
+    "walk_record": testwalk.record,
+    "walk_ticket": testwalk.show_ticket,
 }
